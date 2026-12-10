@@ -37,9 +37,9 @@ private agree[T: Real](sf: T, got: T, want: T, size: T) -> bool = (sf * (got - w
 private stest1[T: Real](what: string, sf: T, got: T, want: T, size: T)
     val ok = agree(sf, got, want, size)
     if !ok
-        print(what)
-        print(f64(got))
-        print(f64(want))
+        println(what)
+        println(f64(got))
+        println(f64(want))
     assert(ok, what)
 
 /** STEST with each element's own expected value as its size. */
@@ -659,11 +659,11 @@ private run_nrm2_scaling[T: Real](lit: f64 -> T, bignum: T, n: usize, incx: int)
             val trat = if snrm.is_nan() || znrm.is_nan() then (if snrm.is_nan() != znrm.is_nan() then one / ulp else zero) else if snrm == znrm then zero else if znrm == zero then snrm / ulp else (((snrm - znrm).abs() / znrm) / (lit(f64(n)) * ulp))
             val ok = !trat.is_nan() && trat < lit(10.0)
             if !ok
-                print(n)
-                print(incx)
-                print(iv)
-                print(iw)
-                print(f64(trat))
+                println(n)
+                println(incx)
+                println(iv)
+                println(iw)
+                println(f64(trat))
             assert(ok, "nrm2 scaling")
 
 private run_nrm2_scaling_all[T: Real](lit: f64 -> T, bignum: T)

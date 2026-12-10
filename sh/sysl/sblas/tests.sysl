@@ -34,12 +34,12 @@ view_past_the_end()
 @test("a hand-built view past its data traps before asum's walk reads it", should_trap)
 walk_past_the_end_reading()
     val xs: [4]f64 = [1, 2, 3, 4]
-    print(asum(Strided(xs[..], 3, 2)))
+    println(asum(Strided(xs[..], 3, 2)))
 
 @test("a hand-built view past its data traps before dot's walk reads it", should_trap)
 walk_past_the_end_pair()
     val xs: [4]f64 = [1, 2, 3, 4]
-    print(dot(view(xs[0..<2]), Strided(xs[..], 2, -4)))
+    println(dot(view(xs[0..<2]), Strided(xs[..], 2, -4)))
 
 @test("a hand-built view past its data traps before swap's walk writes it", should_trap)
 walk_past_the_end_writing()
@@ -55,7 +55,7 @@ walk_hand_built()
 @test("two vectors of different lengths trap", should_trap)
 length_mismatch()
     val xs: [4]f64 = [1, 2, 3, 4]
-    print(dot(view(xs[..]), view(xs[0..<3])))
+    println(dot(view(xs[..]), view(xs[0..<3])))
 
 // --- The happy path, at both widths ---------------------------------------------------------------
 
@@ -285,17 +285,17 @@ matrix_layout()
 @test("a leading dimension shorter than a column traps", should_trap)
 matrix_short_ld()
     val xs: [9]f64 = [1, 4, 0, 2, 5, 0, 3, 6, 0]
-    print(matrix(xs[..], 3, 3, 2).rows)
+    println(matrix(xs[..], 3, 3, 2).rows)
 
 @test("a leading dimension of zero traps, even for an empty matrix", should_trap)
 matrix_zero_ld()
     val xs: [1]f64 = [1]
-    print(matrix(xs[..], 0, 3, 0).rows)
+    println(matrix(xs[..], 0, 3, 0).rows)
 
 @test("a matrix that reaches past its data traps", should_trap)
 matrix_past_the_end()
     var xs: [8]f64 = [1, 4, 0, 2, 5, 0, 3, 6]
-    print(matrix_mut(xs[..], 3, 3, 3).rows)
+    println(matrix_mut(xs[..], 3, 3, 3).rows)
 
 @test("a matrix whose last column ends at the end of its data is accepted, as is an empty one")
 matrix_exact_fit()

@@ -15,8 +15,8 @@ var xs: [4]f64 = [1, 2, 3, 4]
 var ys: [4]f64 = [1, 1, 1, 1]
 
 axpy(2.0, view(xs[..]), view_mut(ys[..]))                 // ys = [3, 5, 7, 9]
-print(dot(view(xs[..]), strided(ys[..], 4, -1)))          // ys walked backwards
-print(nrm2(view(xs[..])), iamax(view(xs[..])))            // 5.477…, Some(3)
+println(dot(view(xs[..]), strided(ys[..], 4, -1)))          // ys walked backwards
+println(nrm2(view(xs[..])), iamax(view(xs[..])))            // 5.477…, Some(3)
 ```
 
 A vector is a strided view with BLAS's stride rules: a negative stride walks the storage backwards,
@@ -42,7 +42,7 @@ first element is `(i, j)`, and `a.col(j)` and `a.row(i)` are vectors, each trapp
 
 ```sysl
 gemv(1.0, a.block(0, 1, 2, 2), view(xs[0..<2]), 0.0, view_mut(ys[0..<2]))  // the right 2 x 2 of a
-print(dot(a.row(0), a.row(1)))                                            // 1·4 + 2·5 + 3·6 = 32
+println(dot(a.row(0), a.row(1)))                                            // 1·4 + 2·5 + 3·6 = 32
 ```
 
 `gemm` is `c := alpha * a * b + beta * c` over the same views. Its packing buffers are the caller's,
@@ -119,7 +119,7 @@ syr2(Uplo.Lower, -1.0, v, w, s)                               // s -= v wᵀ + w
 
 ```
 dependencies {
-  sblas { git = "github.com/sysl-lang/sblas", version = "0.4.1" }
+  sblas { git = "github.com/sysl-lang/sblas", version = "0.4.3" }
 }
 ```
 
